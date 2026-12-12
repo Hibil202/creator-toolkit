@@ -86,7 +86,7 @@ window.HC_CONFIG = {
 
   /* ----- analytics (optional) --------------------------------------------- */
   analytics: {
-    enabled: false,
-    ga4: ''                                           // 'G-XXXXXXXXXX'
+    enabled: true,
+    ga4: 'G-KHGJPR4GH3'                                 // 태그는 각 페이지 <head>에 고정 삽입
   }
 };

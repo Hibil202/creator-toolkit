@@ -31,10 +31,23 @@ for i, a in enumerate(sys.argv):
     elif a == "--site" and i + 1 < len(sys.argv):
         SITE = sys.argv[i + 1].rstrip("/")
 
-CONTACT = {"github": "https://github.com/Hibil202/creator-toolkit/issues", "email": ""}
+CONTACT = {"github": "https://github.com/Hibil202/creator-toolkit/issues",
+           "email": '<a href="mailto:skysong90@gmail.com">skysong90@gmail.com</a>'}
 
 YEAR = "2026"
 ADSENSE_CLIENT = "ca-pub-6357760379773666"
+GA4_ID = "G-KHGJPR4GH3"
+GA4_TAG = (
+    "<!-- Google tag (gtag.js) · GA4 %s -->\n"
+    "<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n"
+    "<script>\n"
+    "window.dataLayer = window.dataLayer || [];\n"
+    "function gtag(){dataLayer.push(arguments);}\n"
+    "gtag('js', new Date());\n"
+    "gtag('config', '%s');\n"
+    "window.__GA4_STATIC = true;\n"
+    "</script>" % (GA4_ID, GA4_ID, GA4_ID)
+)
 BRAND_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" '
              'stroke-linejoin="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/>'
              '<circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg>')
@@ -90,6 +103,7 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
 </script>{ld}
 <meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+{GA4_TAG}
 </head>
 <body class="{extra_class}">
 <a class="sr-only" href="#main">Skip to content</a>
