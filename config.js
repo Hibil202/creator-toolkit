@@ -35,7 +35,7 @@ window.HC_CONFIG = {
     },
     adfit: {
       unit: '',                                       // Kakao AdFit unit id
-      script: '//t1.daumcdn.net/kas/static/ba.min.js'
+      script: 'https://t1.daumcdn.net/kas/static/ba.min.js'
     }
   },
 
