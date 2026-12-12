@@ -181,6 +181,7 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="{p}config.js"></script>
 <script src="{p}app.js"></script>
+<script src="https://hibil202.github.io/pwa-hint.js" data-name="HookCraft" defer></script>
 </body>
 </html>
 """
