@@ -24,8 +24,8 @@
     try {
       var l = localStorage.getItem('hc-lang');
       if (!l) {
-        var n = (navigator.language || 'ko').toLowerCase();
-        l = n.indexOf('ko') === 0 ? 'ko' : 'en';
+        
+        l = 'ko'; // 한국어 기본, 영어는 버튼으로
       }
       d.setAttribute('data-lang', l);
       d.setAttribute('lang', l);
@@ -591,6 +591,7 @@
         </a>
         <p><span class="ko">업로드 전 30초 점검. 썸네일·제목·쇼츠 대본을 브라우저 안에서만 확인하는 무료 도구입니다.</span><span class="en">Thirty seconds before you publish. A free toolkit that checks thumbnails, titles and Shorts scripts entirely in your browser.</span></p>
         <p><span class="ko">YouTube·Google과 제휴하지 않은 독립 도구입니다.</span><span class="en">An independent tool, not affiliated with YouTube or Google.</span></p>
+        <p><span class="ko">다른 무료 도구: </span><span class="en">More free tools: </span><a href="https://hibil202.github.io/Semteo/"><span class="ko">셈터 생활 계산기</span><span class="en">Semteo calculators (KR)</span></a> · <a href="https://hibil202.github.io/welfare-calculator/"><span class="ko">복지계산기</span><span class="en">Welfare calculator (KR)</span></a></p>
       </div>
       <div>
         <h4><span class="ko">도구</span><span class="en">Tools</span></h4>

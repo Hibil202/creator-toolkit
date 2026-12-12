@@ -78,8 +78,8 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
     try {{
       var l = localStorage.getItem('hc-lang');
       if (!l) {{
-        var n = (navigator.language || 'ko').toLowerCase();
-        l = n.indexOf('ko') === 0 ? 'ko' : 'en';
+        
+        l = 'ko'; // 한국어 기본, 영어는 버튼으로
       }}
       d.setAttribute('data-lang', l);
       d.setAttribute('lang', l);
