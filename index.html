@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 썸네일 미리보기 &amp; 제목 CTR 체크 | HookCraft 크리에이터 툴킷</title>
+<meta name="description" content="유튜브·쇼츠 썸네일 세이프존 검사, 제목 글자 수·CTR 점수, 쇼츠 대본 예상 재생시간과 자막 분할까지 한 화면에서. 이미지는 서버로 전송되지 않고 브라우저에서만 처리됩니다. 무료, 회원가입 없음.">
+<meta name="keywords" content="유튜브 썸네일 미리보기, 썸네일 세이프존, 유튜브 제목 길이, CTR 체크, 쇼츠 대본 계산기, 자막 분할, youtube thumbnail preview, safe zone checker, title length checker">
+<link rel="canonical" href="https://hibil202.github.io/creator-toolkit/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HookCraft">
+<meta property="og:title" content="유튜브 썸네일 미리보기 &amp; 제목 CTR 체크 — HookCraft">
+<meta property="og:description" content="썸네일 세이프존 검사, 제목 CTR 점수, 쇼츠 대본·자막 계산기. 브라우저에서만 처리되는 무료 크리에이터 툴킷.">
+<meta property="og:url" content="https://hibil202.github.io/creator-toolkit/">
+<meta property="og:image" content="https://hibil202.github.io/creator-toolkit/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var d = document.documentElement;
+    try {
+      var l = localStorage.getItem('hc-lang');
+      if (!l) {
+        var n = (navigator.language || 'ko').toLowerCase();
+        l = n.indexOf('ko') === 0 ? 'ko' : 'en';
+      }
+      d.setAttribute('data-lang', l);
+      d.setAttribute('lang', l);
+      var t = localStorage.getItem('hc-theme');
+      d.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HookCraft — YouTube & Shorts Creator Toolkit",
+  "url": "https://hibil202.github.io/creator-toolkit/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Preview a YouTube thumbnail in the home feed, on mobile, in Shorts and in dark mode, check safe zones, score a title for CTR, and time a Shorts script with caption splitting. All processing happens in the browser.",
+  "featureList": [
+    "Thumbnail preview with safe-zone checker",
+    "Title length and CTR scoring",
+    "Shorts script length, read time and caption splitter"
+  ],
+  "inLanguage": ["ko", "en"]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" aria-label="HookCraft home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/><circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg>
+      </span>
+      <span>HookCraft<small><span class="ko">크리에이터 툴킷</span><span class="en">Creator Toolkit</span></small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tool-thumb"><span class="ko">썸네일</span><span class="en">Thumbnail</span></a>
+      <a href="#tool-title"><span class="ko">제목·CTR</span><span class="en">Titles</span></a>
+      <a href="#tool-script"><span class="ko">쇼츠 대본</span><span class="en">Shorts script</span></a>
+      <a href="guides/index.html"><span class="ko">가이드</span><span class="en">Guides</span></a>
+      <a href="about.html"><span class="ko">소개</span><span class="en">About</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-switch" id="langToggle" type="button" aria-label="Switch language / 언어 전환">
+        <span id="langKo" class="on">KO</span>/<span id="langEn">EN</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode / 다크 모드 전환">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<noscript>
+  <div class="wrap" style="padding-top:20px">
+    <div class="callout"><p>
+      <span class="ko">이 도구는 브라우저에서 자바스크립트로 동작합니다. 스크립트를 허용하면 썸네일 미리보기·제목 점수·쇼츠 대본 계산을 바로 쓸 수 있습니다. 이미지는 서버로 전송되지 않습니다.</span>
+      <span class="en">These tools run with JavaScript in your browser. Enable scripts to use the thumbnail preview, title score and Shorts script timer. Your images are never uploaded.</span>
+    </p></div>
+  </div>
+</noscript>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="ko">업로드 전 30초 점검</span><span class="en">30 seconds before you publish</span></p>
+        <h1>
+          <span class="ko">썸네일·제목·쇼츠 대본을<br><em>클릭되는 형태로</em> 바꾸는 툴킷</span>
+          <span class="en">Shape your thumbnail, title and Shorts script into <em>something people click</em></span>
+        </h1>
+        <p class="lede">
+          <span class="ko">썸네일이 PC·모바일 홈 피드와 쇼츠 피드, 다크모드에서 실제로 어떻게 보이는지 확인하고, 재생시간 배지에 가려지는 영역을 잡아냅니다. 제목은 잘리는 지점과 CTR 점수로, 쇼츠 대본은 예상 재생시간과 자막 컷으로 확인하세요.</span>
+          <span class="en">See exactly how your thumbnail reads in the desktop and mobile home feed, in the Shorts player and in dark mode — and which part the duration badge will cover. Then score your title for click-through and turn your script into timed captions.</span>
+        </p>
+        <ul class="badges">
+          <li class="badge"><span class="dot"></span><span class="ko">이미지가 서버로 전송되지 않음</span><span class="en">Images never leave your device</span></li>
+          <li class="badge"><span class="ko">회원가입 없음</span><span class="en">No sign-up</span></li>
+          <li class="badge"><span class="ko">한국어 / English</span><span class="en">English / 한국어</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#tool-thumb">
+            <span class="ko">썸네일 검사 시작</span><span class="en">Check a thumbnail</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="guides/thumbnail-safe-zones.html"><span class="ko">세이프존 규격 보기</span><span class="en">Safe-zone specs</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-thumb">
+          <span class="hv-text">3 SECONDS<br>OR GONE</span>
+          <span class="hv-zone" style="left:78%;top:76%;width:22%;height:24%"></span>
+          <span class="hv-badge">12:04</span>
+        </div>
+        <div class="hv-meta">
+          <span class="hv-avatar"></span>
+          <div style="flex:1">
+            <div class="hv-line w1"></div>
+            <div class="hv-line w2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TOOL NAV ============================ -->
+  <nav class="toolnav" aria-label="Tools">
+    <div class="wrap toolnav-inner">
+      <a href="#tool-thumb"><span class="n">1</span><span class="ko">썸네일 &amp; 세이프존</span><span class="en">Thumbnail &amp; safe zones</span></a>
+      <a href="#tool-title"><span class="n">2</span><span class="ko">제목 &amp; CTR</span><span class="en">Title &amp; CTR</span></a>
+      <a href="#tool-script"><span class="n">3</span><span class="ko">쇼츠 대본 &amp; 자막</span><span class="en">Shorts script &amp; captions</span></a>
+      <a href="guides/index.html"><span class="ko">가이드 10편</span><span class="en">10 guides</span></a>
+    </div>
+  </nav>
+
+  <div class="wrap"><div id="ad-top" class="ad-slot" data-ad-slot="top" aria-hidden="true"></div></div>
+
+  <!-- ============================ TOOL 1 ============================ -->
+  <section class="tool" id="tool-thumb">
+    <div class="wrap">
+      <div class="tool-head">
+        <p class="kicker"><span class="ko">TOOL 01</span><span class="en">TOOL 01</span></p>
+        <h2><span class="ko">썸네일 미리보기 &amp; 세이프존 체커</span><span class="en">Thumbnail preview &amp; safe-zone checker</span></h2>
+        <p>
+          <span class="ko">이미지를 올리면 PC 홈 피드, 모바일 홈 피드, 쇼츠 피드, 시청 페이지 네 가지 화면에 동시에 그려집니다. 오른쪽 아래 재생시간 배지, 맨 아래 진행 바, 쇼츠 우측 버튼이 덮는 자리에 중요한 글자·얼굴이 있는지 바로 확인하세요.</span>
+          <span class="en">Drop an image and it is rendered in four places at once: desktop home feed, mobile home feed, the Shorts player and the watch page. The checker flags any important detail sitting under the duration badge, the progress bar or the Shorts action rail.</span>
+        </p>
+      </div>
+
+      <div class="tool-layout">
+        <!-- left: controls -->
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title"><span class="ic">1</span><span class="ko">이미지 선택</span><span class="en">Choose an image</span></h3>
+            </div>
+            <label class="dropzone" id="dropzone" for="fileInput">
+              <span class="dz-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+              </span>
+              <strong><span class="ko">여기로 끌어오거나 눌러서 선택</span><span class="en">Drag an image here, or click to pick</span></strong>
+              <span class="ko">JPG · PNG · WebP · GIF — 브라우저 안에서만 처리</span>
+              <span class="en">JPG · PNG · WebP · GIF — processed only in your browser</span>
+              <input type="file" id="fileInput" accept="image/*" aria-label="Upload thumbnail image / 썸네일 이미지 업로드">
+            </label>
+            <div class="fileinfo" id="fileInfo"></div>
+            <div class="row mt12">
+              <button class="btn btn-sm" id="sampleBtn" type="button"><span class="ko">샘플로 체험</span><span class="en">Try a sample</span></button>
+              <button class="btn btn-sm" id="resetBtn" type="button"><span class="ko">초기화</span><span class="en">Reset</span></button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title"><span class="ic">2</span><span class="ko">보기 설정</span><span class="en">View settings</span></h3>
+            </div>
+            <div class="field">
+              <label for="zoom"><span class="ko">확대 (크롭 조정)</span><span class="en">Zoom (adjust the crop)</span> — <span id="zoomVal" class="mono">100%</span></label>
+              <input type="range" id="zoom" min="100" max="220" value="100" step="5">
+              <p class="hint"><span class="ko">미리보기 안에서 이미지를 끌어 위치를 옮길 수 있습니다. 16:9가 아닌 이미지는 가운데를 기준으로 잘립니다.</span><span class="en">Drag inside a preview to reposition. Non 16:9 images are cropped from the centre.</span></p>
+            </div>
+            <div class="field">
+              <span class="field-label"><span class="ko">화면 모드</span><span class="en">Feed theme</span></span>
+              <div class="seg" id="pvThemeSeg" role="group" aria-label="Preview theme / 미리보기 테마">
+                <button type="button" data-theme-val="dark" aria-pressed="true"><span class="ko">다크</span><span class="en">Dark</span></button>
+                <button type="button" data-theme-val="light" aria-pressed="false"><span class="ko">라이트</span><span class="en">Light</span></button>
+              </div>
+            </div>
+            <div class="field mb0">
+              <label class="row" style="gap:8px;font-weight:700;font-size:13.5px" for="zoneToggle">
+                <input type="checkbox" id="zoneToggle" checked>
+                <span><span class="ko">세이프존 가이드 표시</span><span class="en">Show safe-zone guides</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title"><span class="ic">3</span><span class="ko">내보내기</span><span class="en">Export</span></h3>
+            </div>
+            <div class="field">
+              <label for="exportSize"><span class="ko">내보낼 크기 (16:9)</span><span class="en">Export size (16:9)</span></label>
+              <select class="input" id="exportSize">
+                <option value="3840">3840 × 2160 — recommended / 권장</option>
+                <option value="1280" selected>1280 × 720 — light / 가벼움</option>
+                <option value="1920">1920 × 1080</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="exportBtn" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7.5 11.5 12 16l4.5-4.5"/><path d="M4 18.5h16"/></svg>
+              <span class="ko">화면에 보이는 그대로 저장</span><span class="en">Download this exact crop</span>
+            </button>
+            <p class="hint">
+              <span class="ko">미리보기에서 고른 확대·위치가 그대로 반영된 JPG로 저장합니다. 파일 크기도 함께 알려 드립니다.</span>
+              <span class="en">Saves a JPG of the crop you see, with its file size reported.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- right: previews -->
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">실시간 미리보기</span><span class="en">Live preview</span></h4>
+              <span class="panel-sub"><span class="ko">4개 화면 동시</span><span class="en">four surfaces at once</span></span>
+            </div>
+            <div class="previews" id="previews">
+              <!-- desktop home -->
+              <div class="pv">
+                <div class="pv-label"><span class="ko">PC 홈 피드</span><span class="en">Desktop home</span><em>16:9</em></div>
+                <div class="yt" data-pv="desktop">
+                  <div class="yt-thumb" data-drag>
+                    <canvas id="cv-desktop" width="640" height="360" aria-label="Desktop home feed thumbnail preview"></canvas>
+                    <span class="yt-avatar" aria-hidden="true">☰</span>
+                    <span class="yt-dur" id="dur-desktop">12:04</span>
+                    <span class="yt-progress" aria-hidden="true"><i></i></span>
+                    <div class="zone-layer" id="zones-desktop"></div>
+                  </div>
+                  <div class="yt-body">
+                    <span class="yt-ch"></span>
+                    <div class="yt-txt">
+                      <p class="yt-title" data-sample-title></p>
+                      <p class="yt-meta">HookCraft · <span class="ko">조회수 1.2만회 · 3일 전</span><span class="en">12K views · 3 days ago</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- mobile home -->
+              <div class="pv">
+                <div class="pv-label"><span class="ko">모바일 홈 피드</span><span class="en">Mobile home</span><em>16:9</em></div>
+                <div class="phone home" data-pv="mobile">
+                  <div class="phone-screen">
+                    <div class="yt">
+                      <div class="yt-thumb" data-drag>
+                        <canvas id="cv-mobile" width="640" height="360" aria-label="Mobile home feed thumbnail preview"></canvas>
+                        <span class="yt-dur" id="dur-mobile">12:04</span>
+                        <span class="yt-progress" aria-hidden="true"><i></i></span>
+                        <div class="zone-layer" id="zones-mobile"></div>
+                      </div>
+                      <div class="yt-body">
+                        <span class="yt-ch" style="width:22px;height:22px"></span>
+                        <div class="yt-txt">
+                          <p class="yt-title" data-sample-title></p>
+                          <p class="yt-meta">HookCraft · <span class="ko">조회수 1.2만회</span><span class="en">12K views</span></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- shorts -->
+              <div class="pv">
+                <div class="pv-label"><span class="ko">쇼츠 피드</span><span class="en">Shorts player</span><em>9:16</em></div>
+                <div class="phone" data-pv="shorts" style="max-width:186px">
+                  <div class="shorts-screen" data-drag>
+                    <canvas id="cv-shorts" width="405" height="720" aria-label="Shorts player thumbnail preview"></canvas>
+                    <div class="shorts-top"><span>Shorts</span><span>⋯</span></div>
+                    <div class="shorts-rail" aria-hidden="true">
+                      <span class="ri">▲</span><span class="ri">💬</span><span class="ri">↗</span><span class="ri">♪</span>
+                    </div>
+                    <div class="shorts-bottom">
+                      <p class="ch">@hookcraft</p>
+                      <p class="cap" data-sample-title></p>
+                    </div>
+                    <span class="shorts-progress" aria-hidden="true"><i></i></span>
+                    <div class="zone-layer" id="zones-shorts"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- watch page -->
+              <div class="pv">
+                <div class="pv-label"><span class="ko">시청 페이지</span><span class="en">Watch page</span><em>16:9</em></div>
+                <div class="watch" data-pv="watch">
+                  <div class="watch-thumb" data-drag>
+                    <canvas id="cv-watch" width="640" height="360" aria-label="Watch page player thumbnail preview"></canvas>
+                    <span class="watch-top" aria-hidden="true"></span>
+                    <div class="watch-ctrl" aria-hidden="true">
+                      <span class="watch-bar"><i></i></span>
+                      <span class="watch-icons">▶ 🔈 12:04 / 24:10 ⚙ ⛶</span>
+                    </div>
+                    <div class="zone-layer" id="zones-watch"></div>
+                  </div>
+                  <div class="watch-body">
+                    <p class="watch-title" data-sample-title></p>
+                    <p class="watch-meta">HookCraft · <span class="ko">조회수 1.2만회 · 3일 전</span><span class="en">12K views · 3 days ago</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">세이프존 진단</span><span class="en">Safe-zone report</span></h4>
+              <span class="pill neutral" id="diagCount">—</span>
+            </div>
+            <div class="diag" id="diag">
+              <div class="empty"><span class="ko">이미지를 올리면 영역별 진단이 표시됩니다.</span><span class="en">Upload an image to see the per-zone result.</span></div>
+            </div>
+            <p class="hint">
+              <span class="ko">진단은 영역 안의 픽셀 대비를 계산해 ‘내용이 있을 만한 자리’를 추정합니다. 유튜브 UI는 기기·버전에 따라 조금씩 다르므로 참고용으로만 쓰세요.</span>
+              <span class="en">The check measures pixel contrast inside each zone to estimate whether something important sits there. YouTube’s UI shifts between devices and versions, so treat it as a guide.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div id="ad-mid" class="ad-slot" data-ad-slot="mid" aria-hidden="true"></div></div>
+
+  <!-- ============================ TOOL 2 ============================ -->
+  <section class="tool" id="tool-title">
+    <div class="wrap">
+      <div class="tool-head">
+        <p class="kicker"><span class="ko">TOOL 02</span><span class="en">TOOL 02</span></p>
+        <h2><span class="ko">제목 길이 &amp; CTR 체크기</span><span class="en">Title length &amp; CTR checker</span></h2>
+        <p>
+          <span class="ko">제목을 붙여 넣으면 모바일·PC에서 어디서 잘리는지 보여 주고, 숫자·질문·호기심 갭·감정어 같은 클릭 요소를 점수로 정리합니다. 카테고리별 후킹 제목과 인트로 대본 템플릿도 바로 복사해 쓰세요.</span>
+          <span class="en">Paste a title to see where it gets cut on mobile and desktop, and get a score built from numbers, questions, curiosity gaps and emotional words. Hook templates and intro scripts are one click away.</span>
+        </p>
+      </div>
+
+      <div class="tool-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title"><span class="ic">✎</span><span class="ko">제목 입력</span><span class="en">Your title</span></h3>
+            <span class="panel-sub"><span id="titleCount">0</span>/100</span>
+          </div>
+          <textarea class="input" id="titleInput" rows="3" maxlength="100" placeholder="예: 휠체어로 처음 혼자 지하철 탄 날, 내가 몰랐던 3가지"></textarea>
+          <div class="meter">
+            <div class="meter-head"><span><span class="ko">유튜브 제목 한도</span><span class="en">YouTube title limit</span></span><span id="titleHint" class="mono">0 / 100</span></div>
+            <div class="meter-track"><div class="meter-fill" id="titleMeter"></div><div class="safe" id="titleSafe" style="left:45%;width:5%"></div></div>
+          </div>
+          <div class="field mt18 mb0">
+            <label for="titleLang"><span class="ko">기준 언어</span><span class="en">Language basis</span></label>
+            <select class="input" id="titleLang">
+              <option value="auto">자동 감지 / Auto</option>
+              <option value="ko">한국어 / Korean</option>
+              <option value="en">English</option>
+            </select>
+            <p class="hint"><span class="ko">한국어는 45~50자, 영어는 55~60자를 ‘모바일에서 두 줄로 보이는 구간’으로 봅니다. 유튜브는 잘림 지점을 공식 발표하지 않으므로 추정치입니다.</span><span class="en">Korean titles read well at 45–50 characters, English at 55–60, for two lines on a phone. YouTube does not publish a cut-off point, so these are estimates.</span></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">잘림 미리보기</span><span class="en">Truncation preview</span></h4>
+            </div>
+            <div class="title-previews">
+              <div class="tp">
+                <p class="k"><span class="ko">모바일 피드</span><span class="en">Mobile feed</span></p>
+                <p class="t" id="tpMobile">—</p>
+                <p class="m"><span class="ko">2줄 기준</span><span class="en">2 lines</span></p>
+              </div>
+              <div class="tp">
+                <p class="k"><span class="ko">PC 홈</span><span class="en">Desktop home</span></p>
+                <p class="t" id="tpDesktop">—</p>
+                <p class="m"><span class="ko">2줄 기준</span><span class="en">2 lines</span></p>
+              </div>
+              <div class="tp">
+                <p class="k"><span class="ko">검색 결과</span><span class="en">Search results</span></p>
+                <p class="t" id="tpSearch">—</p>
+                <p class="m"><span class="ko">1줄 기준</span><span class="en">1 line</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">클릭 점수</span><span class="en">Click score</span></h4>
+              <span class="pill neutral" id="scoreLabel">—</span>
+            </div>
+            <div class="score-wrap">
+              <div class="score-dial">
+                <svg viewBox="0 0 140 140" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2dd4a0"/><stop offset="55%" stop-color="#f5a524"/><stop offset="100%" stop-color="#ff3355"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="track" cx="70" cy="70" r="58"></circle>
+                  <circle class="val" id="scoreArc" cx="70" cy="70" r="58" stroke-dasharray="364.4" stroke-dashoffset="364.4"></circle>
+                </svg>
+                <div class="num"><b id="scoreNum">0</b><span>/ 100</span></div>
+              </div>
+              <div class="factors" id="factors">
+                <div class="empty"><span class="ko">제목을 입력하면 항목별 점수가 나옵니다.</span><span class="en">Type a title to see the breakdown.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title"><span class="ic">✦</span><span class="ko">후킹 제목·인트로 템플릿</span><span class="en">Hook title &amp; intro templates</span></h3>
+          <span class="panel-sub"><span class="ko">클릭하면 복사됩니다</span><span class="en">Click to copy</span></span>
+        </div>
+        <div class="field">
+          <label for="topicInput"><span class="ko">주제를 넣으면 템플릿에 자동으로 채워집니다 (선택)</span><span class="en">Optional: type your topic and it fills the templates</span></label>
+          <input class="input" id="topicInput" type="text" maxlength="40" placeholder="예: 쇼츠 첫 3초 / first 3 seconds">
+        </div>
+        <div class="tpl-tabs" id="tplTabs" role="tablist">
+          <button class="tpl-tab" role="tab" data-cat="info" aria-selected="true"><span class="ko">정보·노하우</span><span class="en">How-to</span></button>
+          <button class="tpl-tab" role="tab" data-cat="shorts" aria-selected="false"><span class="ko">쇼츠</span><span class="en">Shorts</span></button>
+          <button class="tpl-tab" role="tab" data-cat="story" aria-selected="false"><span class="ko">스토리</span><span class="en">Story</span></button>
+          <button class="tpl-tab" role="tab" data-cat="review" aria-selected="false"><span class="ko">리뷰·비교</span><span class="en">Review</span></button>
+        </div>
+        <div class="tpl-list" id="tplTitles"></div>
+        <h4 class="panel-title" style="margin:20px 0 10px"><span class="ko">인트로 대본 (첫 15초)</span><span class="en">Intro script (first 15 seconds)</span></h4>
+        <div class="tpl-list" id="tplIntros"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TOOL 3 ============================ -->
+  <section class="tool" id="tool-script">
+    <div class="wrap">
+      <div class="tool-head">
+        <p class="kicker"><span class="ko">TOOL 03</span><span class="en">TOOL 03</span></p>
+        <h2><span class="ko">쇼츠 대본 · 예상 재생시간 · 자막 분할</span><span class="en">Shorts script, read time &amp; caption splitter</span></h2>
+        <p>
+          <span class="ko">대본을 붙여 넣으면 낭독 속도에 맞춘 예상 초를 계산하고, 자막을 15~20자 단위로 끊어 타임코드까지 만들어 줍니다. 60초·3분 한도에 맞는지 바로 보이고, SRT 파일로 내려받아 편집기에 그대로 넣을 수 있습니다.</span>
+          <span class="en">Paste a script to get its read time at your speaking pace, with captions split into 15–20 character chunks and timecoded. Check it against the 60-second and 3-minute marks, then download an SRT you can drop into your editor.</span>
+        </p>
+      </div>
+
+      <div class="tool-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title"><span class="ic">✎</span><span class="ko">대본 입력</span><span class="en">Your script</span></h3>
+            <button class="btn btn-sm" id="scriptSample" type="button"><span class="ko">예시 넣기</span><span class="en">Load example</span></button>
+          </div>
+          <textarea class="input" id="scriptInput" rows="9" placeholder="예: 이 영상 끝까지 보면 쇼츠 첫 3초에 사람을 붙잡는 방법을 알게 됩니다. 지금부터 세 가지만 기억하세요."></textarea>
+          <div class="two-col mt12">
+            <div class="field mb0">
+              <label for="scriptLang"><span class="ko">언어</span><span class="en">Language</span></label>
+              <select class="input" id="scriptLang">
+                <option value="auto">자동 감지 / Auto</option>
+                <option value="ko">한국어 / Korean</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="field mb0">
+              <label for="speed"><span class="ko">낭독 속도</span><span class="en">Speaking pace</span> — <span id="speedVal" class="mono">1.00×</span></label>
+              <input type="range" id="speed" min="80" max="130" value="100" step="2">
+            </div>
+          </div>
+          <p class="hint">
+            <span class="ko">한국어는 분당 약 330자, 영어는 분당 약 150단어를 기준으로 계산합니다. TTS라면 0.95~1.05배속이 자연스럽습니다.</span>
+            <span class="en">Based on roughly 330 Korean characters or 150 English words per minute. For TTS, 0.95–1.05× sounds natural.</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">예상 재생시간</span><span class="en">Estimated length</span></h4>
+              <span class="pill neutral" id="scriptLangBadge">—</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat" id="statTimeBox"><div class="k"><span class="ko">예상 길이</span><span class="en">Read time</span></div><div class="v" id="statTime">0:00</div></div>
+              <div class="stat"><div class="k"><span class="ko">글자 수</span><span class="en">Characters</span></div><div class="v" id="statChars">0</div></div>
+              <div class="stat"><div class="k"><span class="ko">단어 수</span><span class="en">Words</span></div><div class="v" id="statWords">0</div></div>
+              <div class="stat"><div class="k"><span class="ko">자막 컷</span><span class="en">Caption cuts</span></div><div class="v" id="statCuts">0</div></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span id="limitLabel"><span class="ko">60초 한도</span><span class="en">60-second mark</span></span><span class="mono" id="limitPct">0%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="limitBar"></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h4 class="panel-title"><span class="ko">자막 분할</span><span class="en">Caption split</span></h4>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-sm" id="copyCaps" type="button"><span class="ko">복사</span><span class="en">Copy</span></button>
+                <button class="btn btn-sm" id="downloadSrt" type="button">SRT ↓</button>
+              </div>
+            </div>
+            <div class="captions" id="captionList">
+              <div class="empty"><span class="ko">대본을 붙여 넣으면 자막 컷이 만들어집니다.</span><span class="en">Paste a script to build caption chunks.</span></div>
+            </div>
+            <p class="hint"><span class="ko">한국어 자막은 한 줄 15~20자를 넘기지 않는 것이 읽기 좋습니다. 빨간 숫자는 기준을 넘은 컷입니다.</span><span class="en">Korean captions read best at 15–20 characters per line. Red numbers mark chunks over that.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GUIDE TEASER ============================ -->
+  <section class="tool" id="guides">
+    <div class="wrap">
+      <div class="tool-head">
+        <p class="kicker"><span class="ko">GUIDES</span><span class="en">GUIDES</span></p>
+        <h2><span class="ko">규격과 공식으로 정리한 크리에이터 가이드</span><span class="en">Creator guides, backed by the specs</span></h2>
+        <p><span class="ko">썸네일 규격부터 첫 3초 공식, 자막 타이밍, A/B 테스트까지 — 실제 수치를 근거로 정리했습니다.</span><span class="en">From thumbnail specs to the first-three-second formula, caption timing and A/B testing — with the actual numbers.</span></p>
+      </div>
+      <div class="guides-grid">
+        <a class="gcard" href="guides/thumbnail-safe-zones.html">
+          <span class="gk">Thumbnail</span>
+          <h3><span class="ko">썸네일 세이프존 규격</span><span class="en">Thumbnail safe zones</span></h3>
+          <p><span class="ko">해상도·용량·비율과 배지가 덮는 영역</span><span class="en">Resolution, file size, ratio and the areas the UI covers</span></p>
+        </a>
+        <a class="gcard" href="guides/thumbnail-text-design.html">
+          <span class="gk">Thumbnail</span>
+          <h3><span class="ko">모바일에서 읽히는 썸네일 글자</span><span class="en">Text that reads on a phone</span></h3>
+          <p><span class="ko">축소 검증과 3단 대비 규칙</span><span class="en">Shrink test and the three-level contrast rule</span></p>
+        </a>
+        <a class="gcard" href="guides/youtube-title-ctr.html">
+          <span class="gk">Title</span>
+          <h3><span class="ko">제목 CTR 높이는 법</span><span class="en">Titles that earn the click</span></h3>
+          <p><span class="ko">공식 4요소와 금지 패턴</span><span class="en">A four-part formula and the traps to avoid</span></p>
+        </a>
+        <a class="gcard" href="guides/shorts-hook-first-3-seconds.html">
+          <span class="gk">Shorts</span>
+          <h3><span class="ko">쇼츠 첫 3초 후킹 5공식</span><span class="en">Five first-three-second hooks</span></h3>
+          <p><span class="ko">이탈 전에 붙잡는 오프닝 설계</span><span class="en">Design an opening before the swipe</span></p>
+        </a>
+        <a class="gcard" href="guides/shorts-caption-timing.html">
+          <span class="gk">Shorts</span>
+          <h3><span class="ko">쇼츠 자막 길이와 타이밍</span><span class="en">Caption length and timing</span></h3>
+          <p><span class="ko">초당 글자수와 끊는 위치</span><span class="en">Characters per second and where to break</span></p>
+        </a>
+        <a class="gcard" href="guides/index.html">
+          <span class="gk"><span class="ko">전체 10편</span><span class="en">All 10</span></span>
+          <h3><span class="ko">가이드 전체 보기</span><span class="en">Browse every guide</span></h3>
+          <p><span class="ko">SEO, 리텐션, A/B 테스트, 장비까지</span><span class="en">SEO, retention, A/B tests and gear</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GEAR / AFFILIATE ============================ -->
+  <div class="wrap">
+    <section class="gear" id="gear">
+      <h3><span class="ko">썸네일·쇼츠 만들 때 쓰는 장비</span><span class="en">Gear for thumbnails and Shorts</span></h3>
+      <p class="sub"><span class="ko">제휴 링크입니다. 구매하시면 사이트 운영에 도움이 됩니다.</span><span class="en">Affiliate links. Purchases help keep the site running.</span></p>
+      <div class="gear-grid" id="gearGrid"></div>
+    </section>
+  </div>
+
+  <div class="wrap"><div id="ad-bottom" class="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="./index.html" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/><circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></span>
+          <span>HookCraft</span>
+        </a>
+        <p><span class="ko">업로드 전 30초 점검. 썸네일·제목·쇼츠 대본을 브라우저 안에서만 확인하는 무료 도구입니다.</span><span class="en">Thirty seconds before you publish. A free toolkit that checks thumbnails, titles and Shorts scripts entirely in your browser.</span></p>
+        <p><span class="ko">YouTube·Google과 제휴하지 않은 독립 도구입니다.</span><span class="en">An independent tool, not affiliated with YouTube or Google.</span></p>
+      </div>
+      <div>
+        <h4><span class="ko">도구</span><span class="en">Tools</span></h4>
+        <ul>
+          <li><a href="#tool-thumb"><span class="ko">썸네일 세이프존</span><span class="en">Thumbnail safe zones</span></a></li>
+          <li><a href="#tool-title"><span class="ko">제목 CTR 체크</span><span class="en">Title CTR checker</span></a></li>
+          <li><a href="#tool-script"><span class="ko">쇼츠 대본 계산</span><span class="en">Shorts script timer</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="ko">가이드</span><span class="en">Guides</span></h4>
+        <ul>
+          <li><a href="guides/thumbnail-safe-zones.html"><span class="ko">썸네일 규격</span><span class="en">Thumbnail specs</span></a></li>
+          <li><a href="guides/shorts-hook-first-3-seconds.html"><span class="ko">첫 3초 공식</span><span class="en">First 3 seconds</span></a></li>
+          <li><a href="guides/youtube-seo-basics.html"><span class="ko">유튜브 SEO</span><span class="en">YouTube SEO</span></a></li>
+          <li><a href="guides/index.html"><span class="ko">전체 보기</span><span class="en">All guides</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="ko">사이트</span><span class="en">Site</span></h4>
+        <ul>
+          <li><a href="about.html"><span class="ko">소개</span><span class="en">About</span></a></li>
+          <li><a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a></li>
+          <li><a href="contact.html"><span class="ko">문의</span><span class="en">Contact</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> HookCraft. <span class="ko">모든 이미지 처리는 사용자의 브라우저에서 이루어집니다.</span><span class="en">All image processing happens in your browser.</span></span>
+      <span><span class="ko">한국어</span><span class="en">English</span> · <a href="privacy.html"><span class="ko">광고·쿠키 안내</span><span class="en">Ads &amp; cookies</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

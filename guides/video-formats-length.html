@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 영상 규격 총정리 — 롱폼·쇼츠 길이, 화면비, 썸네일 | HookCraft</title>
+<meta name="description" content="Long-form and Shorts length, aspect ratio and resolution, thumbnail specs, 100-character titles and 5,000-character descriptions in one table.">
+<link rel="canonical" href="https://hibil202.github.io/creator-toolkit/guides/video-formats-length.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HookCraft">
+<meta property="og:title" content="유튜브 영상 규격 총정리 — 롱폼·쇼츠 길이, 화면비, 썸네일 | HookCraft">
+<meta property="og:description" content="Long-form and Shorts length, aspect ratio and resolution, thumbnail specs, 100-character titles and 5,000-character descriptions in one table.">
+<meta property="og:url" content="https://hibil202.github.io/creator-toolkit/guides/video-formats-length.html">
+<meta property="og:image" content="https://hibil202.github.io/creator-toolkit/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script>
+  (function () {
+    var d = document.documentElement;
+    try {
+      var l = localStorage.getItem('hc-lang');
+      if (!l) {
+        var n = (navigator.language || 'ko').toLowerCase();
+        l = n.indexOf('ko') === 0 ? 'ko' : 'en';
+      }
+      d.setAttribute('data-lang', l);
+      d.setAttribute('lang', l);
+      var t = localStorage.getItem('hc-theme');
+      d.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "YouTube specs in one place — length, aspect ratio and thumbnails",
+    "description": "Long-form and Shorts length, aspect ratio and resolution, thumbnail specs, 100-character titles and 5,000-character descriptions in one table.",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "inLanguage": [
+      "ko",
+      "en"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "HookCraft"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "HookCraft"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://hibil202.github.io/creator-toolkit/guides/video-formats-length.html"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "쇼츠는 60초까지만 가능한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 2024년 10월 15일부터 3분까지 쇼츠로 분류됩니다. 다만 1분을 넘는 쇼츠에 Content ID 청구가 걸리면 전 세계 차단되므로 음악을 쓰는 경우 주의하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "썸네일 용량 제한은 2MB인가요, 50MB인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "둘 다 맞습니다. PC에서는 50MB까지, 휴대폰 앱에서는 2MB까지입니다. 어디서든 올리려면 2MB 이하로 맞추세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "3분 이하인데 쇼츠로 안 올라가게 하려면?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "16:9처럼 가로로 넓은 비율로 올리면 쇼츠로 분류되지 않습니다. 쇼츠는 정사각 또는 세로 영상만 해당됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are Shorts still limited to 60 seconds?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Since 15 October 2024, Shorts can run three minutes. But a Short over one minute with an active Content ID claim is blocked worldwide, so be careful with music."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the thumbnail limit 2 MB or 50 MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both. 50 MB on a computer, 2 MB in the phone app. Stay under 2 MB and it uploads anywhere."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I keep a sub-three-minute video out of Shorts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload it at a wider ratio such as 16:9. Only square or vertical videos are classified as Shorts."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="">
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="HookCraft home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/><circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></span>
+      <span>HookCraft<small><span class="ko">크리에이터 툴킷</span><span class="en">Creator Toolkit</span></small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#tool-thumb"><span class="ko">썸네일</span><span class="en">Thumbnail</span></a>
+      <a href="../index.html#tool-title"><span class="ko">제목·CTR</span><span class="en">Titles</span></a>
+      <a href="../index.html#tool-script"><span class="ko">쇼츠 대본</span><span class="en">Shorts script</span></a>
+      <a href="../guides/index.html"><span class="ko">가이드</span><span class="en">Guides</span></a>
+      <a href="../about.html"><span class="ko">소개</span><span class="en">About</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-switch" id="langToggle" type="button" aria-label="Switch language / 언어 전환"><span id="langKo" class="on">KO</span>/<span id="langEn">EN</span></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode / 다크 모드 전환">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">HookCraft</a><span>/</span><a href="index.html"><span class="ko">가이드</span><span class="en">Guides</span></a><span>/</span>
+    <span class="ko">유튜브 영상 규격 총정리 — 롱폼·쇼츠 길이, 화면</span><span class="en">YouTube specs in one place —</span>
+  </nav>
+  <article class="prose">
+    <p class="eyebrow">규격 · Specs</p>
+    <h1><span class="ko">유튜브 영상 규격 총정리 — 롱폼·쇼츠 길이, 화면비, 썸네일</span><span class="en">YouTube specs in one place — length, aspect ratio and thumbnails</span></h1>
+    <p class="meta">2026-12-12 · HookCraft</p>
+    <div class="ko">
+      <p class="lead">3분 쇼츠가 나온 뒤로 “60초” 기준은 옛말이 됐습니다. 지금 업로드 화면이 실제로 판단하는 기준만 모았습니다.</p>
+      
+<h2 id="table">1. 한 표로 보는 규격</h2>
+<table>
+<thead><tr><th>항목</th><th>기준</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>롱폼 화면비</td><td>16:9</td><td>가로 영상이 기본</td></tr>
+<tr><td>쇼츠 판정</td><td>3분 이하 + 정사각·세로</td><td>2024년 10월 15일부터 적용</td></tr>
+<tr><td>쇼츠 최대 해상도</td><td>1080p</td><td>세로 1080×1920</td></tr>
+<tr><td>16:9로 올리면</td><td>쇼츠로 분류되지 않음</td><td>3분 이하라도 마찬가지</td></tr>
+<tr><td>영상 썸네일</td><td>16:9 · 3840×2160 권장 · 최소 가로 640</td><td>JPG·PNG</td></tr>
+<tr><td>쇼츠 썸네일</td><td>9:16 · 2160×3840 권장 · 최소 세로 640</td><td>스튜디오 데스크톱에서만 설정</td></tr>
+<tr><td>썸네일 용량</td><td>PC 50MB · 모바일 2MB</td><td>2MB 이하가 가장 안전</td></tr>
+<tr><td>제목</td><td>100자</td><td><code>&lt;</code> <code>&gt;</code> 사용 불가</td></tr>
+<tr><td>설명</td><td>5,000자</td><td>첫 두 줄이 접히기 전 노출</td></tr>
+<tr><td>태그</td><td>500자</td><td>5~10개면 충분</td></tr>
+</tbody>
+</table>
+
+<h2 id="shorts">2. 쇼츠 3분 규칙</h2>
+<p>2024년 10월 15일부터 <strong>3분 이하이면서 정사각 또는 세로</strong>인 영상은 쇼츠로 분류됩니다. 그 이전에 올린 영상은 당시 분류를 유지합니다. 같은 영상을 16:9로 올리면 쇼츠가 아니라 일반 영상이 되므로, “쇼츠로 안 가게” 하고 싶을 때는 가로 비율을 쓰면 됩니다.</p>
+<div class="callout"><p><strong>주의:</strong> 1분을 넘는 쇼츠에 Content ID 청구가 걸리면 전 세계에서 차단되고 수익화도 되지 않습니다. 배경음악을 쓰는 쇼츠는 1분 이내로 두는 편이 안전합니다.</p></div>
+
+<h2 id="pick">3. 길이를 고르는 기준</h2>
+<table>
+<thead><tr><th>목적</th><th>권장 길이</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>새 시청자 유입</td><td>쇼츠 20~45초</td><td>반복 재생과 빠른 확산</td></tr>
+<tr><td>정보·노하우</td><td>롱폼 6~12분</td><td>중간 광고와 검색 유입</td></tr>
+<tr><td>깊은 사연·다큐</td><td>롱폼 12~20분</td><td>시청 시간 누적</td></tr>
+<tr><td>제품 리뷰</td><td>5~10분</td><td>비교·실사용 근거</td></tr>
+</tbody>
+</table>
+
+<h2 id="crop">4. 같은 소재를 두 번 쓰는 법</h2>
+<ol>
+<li>롱폼에서 가장 센 30초를 잘라 세로로 재구성</li>
+<li>세로 프레임에는 여백을 활용해 자막을 크게</li>
+<li>쇼츠 설명에 롱폼 링크, 롱폼 고정 댓글에 쇼츠 링크</li>
+</ol>
+<p>이때 롱폼의 16:9 썸네일을 세로에 그대로 쓰면 홈·탐색에서 유튜브가 임의로 만든 4:5 썸네일로 대체됩니다. 세로용 썸네일은 9:16으로 따로 만드세요.</p>
+<p><a href="../index.html#tool-thumb">세이프존 체커</a>는 16:9와 9:16을 동시에 보여 주므로, 한 소재로 두 규격을 확인할 때 편합니다.</p>
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<details><summary>쇼츠는 60초까지만 가능한가요?</summary><p>아닙니다. 2024년 10월 15일부터 3분까지 쇼츠로 분류됩니다. 다만 1분을 넘는 쇼츠에 Content ID 청구가 걸리면 전 세계 차단되므로 음악을 쓰는 경우 주의하세요.</p></details>
+<details><summary>썸네일 용량 제한은 2MB인가요, 50MB인가요?</summary><p>둘 다 맞습니다. PC에서는 50MB까지, 휴대폰 앱에서는 2MB까지입니다. 어디서든 올리려면 2MB 이하로 맞추세요.</p></details>
+<details><summary>3분 이하인데 쇼츠로 안 올라가게 하려면?</summary><p>16:9처럼 가로로 넓은 비율로 올리면 쇼츠로 분류되지 않습니다. 쇼츠는 정사각 또는 세로 영상만 해당됩니다.</p></details>
+</div>
+    </div>
+    <div class="en">
+      <p class="lead">Since three-minute Shorts arrived, the old sixty-second figure is history. Here are only the rules the upload screen actually applies.</p>
+      
+<h2 id="table">1. The specs at a glance</h2>
+<table>
+<thead><tr><th>Item</th><th>Rule</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Long-form ratio</td><td>16:9</td><td>Horizontal is the default</td></tr>
+<tr><td>Counts as a Short</td><td>Three minutes or less, square or vertical</td><td>Since 15 October 2024</td></tr>
+<tr><td>Shorts max resolution</td><td>1080p</td><td>1080 × 1920 vertical</td></tr>
+<tr><td>Uploaded at 16:9</td><td>Not classified as a Short</td><td>Even under three minutes</td></tr>
+<tr><td>Video thumbnail</td><td>16:9, 3840×2160 recommended, 640 px min width</td><td>JPG or PNG</td></tr>
+<tr><td>Shorts thumbnail</td><td>9:16, 2160×3840 recommended, 640 px min height</td><td>Studio on desktop only</td></tr>
+<tr><td>Thumbnail size</td><td>50 MB desktop, 2 MB mobile</td><td>Under 2 MB is always safe</td></tr>
+<tr><td>Title</td><td>100 characters</td><td>No <code>&lt;</code> or <code>&gt;</code></td></tr>
+<tr><td>Description</td><td>5,000 characters</td><td>First two lines show before "more"</td></tr>
+<tr><td>Tags</td><td>500 characters</td><td>Five to ten is plenty</td></tr>
+</tbody>
+</table>
+
+<h2 id="shorts">2. The three-minute rule</h2>
+<p>Since 15 October 2024, videos of <strong>three minutes or less with a square or vertical frame</strong> are Shorts. Videos uploaded before that keep their old classification. Upload the same file at 16:9 and it becomes an ordinary video — which is exactly how you keep something out of Shorts.</p>
+<div class="callout"><p><strong>Watch out:</strong> a Short longer than one minute with an active Content ID claim is blocked worldwide and cannot be monetised. If you use music, keep it under a minute.</p></div>
+
+<h2 id="pick">3. Choosing a length</h2>
+<table>
+<thead><tr><th>Goal</th><th>Length</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>New audience</td><td>20–45 second Shorts</td><td>Rewatches and fast spread</td></tr>
+<tr><td>How-to and information</td><td>6–12 minute long-form</td><td>Mid-rolls and search traffic</td></tr>
+<tr><td>Story and documentary</td><td>12–20 minutes</td><td>Accumulated watch time</td></tr>
+<tr><td>Reviews</td><td>5–10 minutes</td><td>Evidence and comparison</td></tr>
+</tbody>
+</table>
+
+<h2 id="crop">4. Using one shoot twice</h2>
+<ol>
+<li>Cut the strongest thirty seconds from the long-form and rebuild it vertically</li>
+<li>Use the extra vertical space for large captions</li>
+<li>Link the long-form in the Shorts description and the Short in the pinned comment</li>
+</ol>
+<p>Do not reuse the 16:9 thumbnail in a vertical frame: on home and explore, YouTube replaces it with an auto-generated 4:5 image. Make a separate 9:16 thumbnail.</p>
+<p>The <a href="../index.html#tool-thumb">safe-zone checker</a> shows 16:9 and 9:16 side by side, which is the fastest way to check both from one source image.</p>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Are Shorts still limited to 60 seconds?</summary><p>No. Since 15 October 2024, Shorts can run three minutes. But a Short over one minute with an active Content ID claim is blocked worldwide, so be careful with music.</p></details>
+<details><summary>Is the thumbnail limit 2 MB or 50 MB?</summary><p>Both. 50 MB on a computer, 2 MB in the phone app. Stay under 2 MB and it uploads anywhere.</p></details>
+<details><summary>How do I keep a sub-three-minute video out of Shorts?</summary><p>Upload it at a wider ratio such as 16:9. Only square or vertical videos are classified as Shorts.</p></details>
+</div>
+    </div>
+    <div class="related"><a href="./thumbnail-safe-zones.html"><span class="ko">유튜브 썸네일 세이프존 규격 — 배지와 버튼이 덮는 자리</span><span class="en">YouTube thumbnail safe zones — what the badge and buttons cover</span></a><a href="./shorts-caption-timing.html"><span class="ko">쇼츠 자막 길이와 타이밍 — 한 줄 15~20자, 초당 글자수 계산</span><span class="en">Caption length and timing for Shorts — 15–20 characters a line</span></a><a href="./youtube-seo-basics.html"><span class="ko">유튜브 SEO 기초 — 제목·설명·태그·챕터를 쓰는 순서</span><span class="en">YouTube SEO basics — the order to write title, description, tags and chapters</span></a></div>
+  </article>
+  <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../index.html" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/><circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></span>
+          <span>HookCraft</span>
+        </a>
+        <p><span class="ko">업로드 전 30초 점검. 썸네일·제목·쇼츠 대본을 브라우저 안에서만 확인하는 무료 도구입니다.</span><span class="en">Thirty seconds before you publish. A free toolkit that checks thumbnails, titles and Shorts scripts entirely in your browser.</span></p>
+        <p><span class="ko">YouTube·Google과 제휴하지 않은 독립 도구입니다.</span><span class="en">An independent tool, not affiliated with YouTube or Google.</span></p>
+      </div>
+      <div>
+        <h4><span class="ko">도구</span><span class="en">Tools</span></h4>
+        <ul>
+          <li><a href="../index.html#tool-thumb"><span class="ko">썸네일 세이프존</span><span class="en">Thumbnail safe zones</span></a></li>
+          <li><a href="../index.html#tool-title"><span class="ko">제목 CTR 체크</span><span class="en">Title CTR checker</span></a></li>
+          <li><a href="../index.html#tool-script"><span class="ko">쇼츠 대본 계산</span><span class="en">Shorts script timer</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="ko">가이드</span><span class="en">Guides</span></h4>
+        <ul>
+          <li><a href="../guides/thumbnail-safe-zones.html"><span class="ko">썸네일 규격</span><span class="en">Thumbnail specs</span></a></li>
+          <li><a href="../guides/shorts-hook-first-3-seconds.html"><span class="ko">첫 3초 공식</span><span class="en">First 3 seconds</span></a></li>
+          <li><a href="../guides/youtube-seo-basics.html"><span class="ko">유튜브 SEO</span><span class="en">YouTube SEO</span></a></li>
+          <li><a href="../guides/index.html"><span class="ko">전체 보기</span><span class="en">All guides</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="ko">사이트</span><span class="en">Site</span></h4>
+        <ul>
+          <li><a href="../about.html"><span class="ko">소개</span><span class="en">About</span></a></li>
+          <li><a href="../privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a></li>
+          <li><a href="../contact.html"><span class="ko">문의</span><span class="en">Contact</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HookCraft. <span class="ko">모든 이미지 처리는 사용자의 브라우저에서 이루어집니다.</span><span class="en">All image processing happens in your browser.</span></span>
+      <span><a href="../privacy.html"><span class="ko">광고·쿠키 안내</span><span class="en">Ads &amp; cookies</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../config.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

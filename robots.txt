@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Block nothing here: the site only serves pages people can read.
+Sitemap: https://hibil202.github.io/creator-toolkit/sitemap.xml
