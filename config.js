@@ -26,7 +26,7 @@ window.HC_CONFIG = {
     enabled: false,
     provider: 'adsense',                              // 'adsense' | 'adfit'
     adsense: {
-      client: 'ca-pub-XXXXXXXXXXXXXXXX',              // your AdSense publisher ID
+      client: 'ca-pub-6357760379773666',              // your AdSense publisher ID
       slots: {
         top:    '',                                   // data-ad-slot values
         mid:    '',

@@ -1,3 +1,3 @@
-# ads.txt — authorised digital sellers for this domain.
-# Uncomment and fill in after AdSense approves the site:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# ads.txt — authorised digital sellers for this site
+# AdSense: https://support.google.com/adsense/answer/12171612
+google.com, pub-6357760379773666, DIRECT, f08c47fec0942fa0

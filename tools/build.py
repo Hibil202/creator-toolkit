@@ -34,6 +34,7 @@ for i, a in enumerate(sys.argv):
 CONTACT = {"github": "https://github.com/Hibil202/creator-toolkit/issues", "email": ""}
 
 YEAR = "2026"
+ADSENSE_CLIENT = "ca-pub-6357760379773666"
 BRAND_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" '
              'stroke-linejoin="round"><path d="M4 5v14"/><path d="M10 8.5v7"/><path d="M16 6v12"/>'
              '<circle cx="20.5" cy="12" r="1.4" fill="#fff" stroke="none"/></svg>')
@@ -87,6 +88,8 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
     }} catch (e) {{}}
   }})();
 </script>{ld}
+<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
 </head>
 <body class="{extra_class}">
 <a class="sr-only" href="#main">Skip to content</a>
