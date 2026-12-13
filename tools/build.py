@@ -67,7 +67,7 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
               + json.dumps(jsonld, ensure_ascii=False, indent=2)
               + "\n</script>")
     return f"""<!DOCTYPE html>
-<html lang="ko" data-lang="ko" data-theme="dark">
+<html lang="ko" data-lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
@@ -83,9 +83,9 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
 <meta property="og:url" content="{SITE}{canonical}">
 <meta property="og:image" content="{SITE}/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0d13">
+<meta name="theme-color" content="#f4f6fb">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css">
+<link rel="stylesheet" href="{p}style.css?v=2">
 <script>
   (function () {{
     var d = document.documentElement;
@@ -98,7 +98,7 @@ def shell(path_prefix, title, desc, body, canonical, jsonld=None, extra_class=""
       d.setAttribute('data-lang', l);
       d.setAttribute('lang', l);
       var t = localStorage.getItem('hc-theme');
-      d.setAttribute('data-theme', t || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      d.setAttribute('data-theme', t || 'light');
     }} catch (e) {{}}
   }})();
 </script>{ld}
