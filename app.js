@@ -143,6 +143,8 @@
 
   function setTheme(next, persist) {
     docEl.setAttribute('data-theme', next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0a0d13' : '#f4f6fb');
     if (persist) { try { localStorage.setItem('hc-theme', next); } catch (e) {} }
   }
 
