@@ -565,4 +565,155 @@ GUIDES_B = [
  "related": ["thumbnail-text-design", "retention-editing", "video-formats-length"],
 },
 
+# ---------------------------------------------------------------------------
+{
+ "slug": "youtube-monetization-requirements",
+ "tag": {"ko": "수익화", "en": "Monetisation"},
+ "date": "2026-12-13",
+ "ko": {
+   "title": "유튜브 수익 창출 조건 — 1,000명·4,000시간 계산",
+   "desc": "유튜브 파트너 프로그램(YPP) 가입 조건인 구독자 1,000명, 4,000시간·Shorts 1,000만 회, 먼저 열리는 500명 기준과 유효 시청시간에서 빠지는 영상을 정리했습니다.",
+   "lead": "수익 창출은 조회수가 아니라 '요건 충족 + 심사'입니다. 기준선을 숫자로 알고, 집계에서 빠지는 항목을 먼저 지우면 몇 개월이 줄어듭니다.",
+   "body": """
+<h2 id="threshold">1. 광고 수익의 기준선</h2>
+<p>광고와 YouTube Premium 수익을 받으려면 YouTube 파트너 프로그램(YPP)에 가입해야 하고, 그 문턱은 아래 두 가지 중 하나입니다. 구독자 1,000명은 공통입니다.</p>
+<table>
+<thead><tr><th>경로</th><th>기준</th><th>집계 기간</th></tr></thead>
+<tbody>
+<tr><td>롱폼 중심</td><td>유효 시청 시간 4,000시간</td><td>지난 365일</td></tr>
+<tr><td>Shorts 중심</td><td>유효 Shorts 조회수 1,000만 회</td><td>지난 90일</td></tr>
+</tbody>
+</table>
+<div class="callout"><p><strong>가장 많이 하는 오해:</strong> Shorts에서 쌓인 시청 시간은 4,000시간에 포함되지 않습니다. Shorts로 채우려면 조회수 1,000만 회 기준을 봐야 합니다.</p></div>
+
+<h2 id="math">2. 4,000시간은 몇 회 재생인가</h2>
+<p>4,000시간은 24만 분입니다. 평균 시청 시간으로 나누면 필요한 재생 수가 나옵니다.</p>
+<table>
+<thead><tr><th>평균 시청 시간</th><th>필요한 재생 수</th><th>하루 평균(1년 기준)</th></tr></thead>
+<tbody>
+<tr><td>1분</td><td>24만 회</td><td>약 660회</td></tr>
+<tr><td>3분</td><td>8만 회</td><td>약 220회</td></tr>
+<tr><td>5분(10분 영상의 절반)</td><td>4만 8,000회</td><td>약 130회</td></tr>
+</tbody>
+</table>
+<p>하루 130회면 하루 한 편씩 꾸준히 올리는 채널이 1년 안에 닿을 수 있는 숫자입니다. 반대로 평균 시청이 1분이면 같은 기간에 24만 회가 필요합니다. 그래서 수익화 전에 손봐야 할 것은 업로드 수보다 <a href="./retention-editing.html">시청 지속</a>입니다.</p>
+<p>Shorts 기준은 90일입니다. 1,000만 회는 하루 약 11만 1,000회, 먼저 열리는 300만 회 기준은 하루 약 3만 3,000회입니다.</p>
+
+<h2 id="early">3. 광고보다 먼저 열리는 문 — 구독자 500명</h2>
+<p>팬 후원과 쇼핑은 광고보다 낮은 기준에서 열립니다. 구독자 500명, 지난 90일 공개 업로드 3회, 그리고 아래 둘 중 하나입니다.</p>
+<ul>
+<li>지난 365일 롱폼 유효 시청 시간 3,000시간</li>
+<li>지난 90일 유효 Shorts 조회수 300만 회</li>
+</ul>
+<p>이 단계에서 쓸 수 있는 것은 채널 멤버십·Super Chat·Super Thanks·YouTube Shopping이고, <strong>보기 페이지 광고와 Shorts 피드 광고는 아직입니다</strong>. 광고 수익이 목표라면 1,000명 기준을 봐야 합니다.</p>
+
+<h2 id="excluded">4. 집계에서 빠지는 것</h2>
+<p>숫자가 안 오르는데 영상은 올리고 있다면, 아래에 해당하는 시청이 섞여 있을 수 있습니다.</p>
+<ul>
+<li>비공개·일부 공개·삭제한 영상의 시청 시간과 조회수</li>
+<li>광고 캠페인으로 들어온 시청</li>
+<li>Shorts 피드 조회에서 생긴 시청 시간(4,000시간 기준에서 제외)</li>
+<li>일부 공개이거나 삭제됐거나, 다시 롱폼으로 전환하지 않은 라이브 스트림</li>
+</ul>
+<p>지운 영상은 시간이 지나도 되살아나지 않습니다. 수익화를 앞두고 정리할 때는 <strong>비공개로 돌리는 편</strong>이 낫습니다.</p>
+
+<h2 id="apply">5. 신청 전 체크리스트</h2>
+<ol>
+<li>채널 수익 창출 정책을 지키고 있고, 활성 커뮤니티 가이드 경고가 없음</li>
+<li>YPP를 운영하는 국가에 거주(대한민국 포함)</li>
+<li>Google 계정 2단계 인증 켜기</li>
+<li>고급 기능 사용 가능 상태</li>
+<li>채널에 연결된 YouTube용 애드센스 계정 1개</li>
+</ol>
+<p>신청은 YouTube 스튜디오 앱의 <strong>수익 창출 → 지금 신청하기</strong>에서 합니다. 요건을 채워도 자동으로 가입되지 않으며, 정책 준수 여부를 사람이 검토합니다. 보통 1개월쯤 걸리고, 검토 대기 중에 구독자나 시청 시간이 기준 아래로 내려가도 신청은 취소되지 않습니다.</p>
+<div class="callout"><p><strong>2027년 2월 1일 변경:</strong> YPP 약관이 업데이트됩니다. 계속 수익을 창출하려면 2027년 1월 31일까지 YouTube 스튜디오에서 새 약관을 확인하고 동의해야 합니다.</p></div>
+<p>반대로 6개월 넘게 업로드도 게시도 없으면 YouTube가 수익 창출 자격을 뺏을 수 있습니다.</p>
+
+<h2 id="next">6. 요건을 채운 다음</h2>
+<p>광고가 붙으면 같은 조회수라도 롱폼과 Shorts의 단가가 다릅니다. Shorts는 조회당 단가가 낮은 대신 확산이 빠르고, 롱폼은 단가가 높은 대신 시청 지속이 필요합니다. 두 형식을 함께 쓰려면 <a href="./video-formats-length.html">규격</a>과 <a href="./shorts-hook-first-3-seconds.html">첫 3초</a>를 같이 손보세요.</p>
+<p>편집 리듬은 시청 시간에 가장 직접적으로 영향을 줍니다. 컷과 자막 타이밍을 한 번에 잡는 입문서를 <a href="https://link.coupang.com/a/jpYCCubk6u" rel="nofollow sponsored">쿠팡에서 살펴보기</a>.</p>
+<p class="small">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+""",
+   "faq": [
+     ("구독자 1,000명만 넘으면 광고가 붙나요?",
+      "아닙니다. 구독자 1,000명과 함께 지난 365일 시청 시간 4,000시간 또는 지난 90일 Shorts 조회수 1,000만 회가 필요하고, 국가·2단계 인증·커뮤니티 가이드 경고 없음 같은 가입 요건도 충족해야 합니다."),
+     ("Shorts 조회수로 4,000시간을 채울 수 있나요?",
+      "안 됩니다. Shorts 피드에서 생긴 시청 시간은 4,000시간 기준에 포함되지 않습니다. Shorts는 조회수 1,000만 회 기준을 따로 봐야 합니다."),
+     ("요건을 채웠는데 신청이 안 됩니다.",
+      "기준 충족은 자동 가입이 아닙니다. 정책 검토에 보통 1개월이 걸리고, 활성 커뮤니티 가이드 경고가 있으면 신청할 수 없습니다. 신청 상태는 스튜디오 수익 창출 화면에서 확인하세요."),
+     ("영상을 지우면 시청 시간도 사라지나요?",
+      "네. 삭제한 영상의 시청 시간과 조회수는 기준 집계에서 빠집니다. 정리하려면 삭제보다 비공개로 돌리는 편이 안전합니다."),
+   ],
+ },
+ "en": {
+   "title": "YouTube monetisation requirements — 1,000 subs, 4,000 hours",
+   "desc": "What it takes to join the YouTube Partner Program: 1,000 subscribers with 4,000 watch hours or 10M Shorts views, the earlier 500-subscriber tier, and what does not count toward the thresholds.",
+   "lead": "Monetisation is not a view count, it is a threshold plus a review. Know the numbers first, then remove the views that never count.",
+   "body": """
+<h2 id="threshold">1. The threshold for ad revenue</h2>
+<p>Ad and YouTube Premium revenue requires joining the YouTube Partner Program (YPP). You need 1,000 subscribers plus one of these two.</p>
+<table>
+<thead><tr><th>Route</th><th>Requirement</th><th>Window</th></tr></thead>
+<tbody>
+<tr><td>Long-form</td><td>4,000 qualified watch hours</td><td>Past 365 days</td></tr>
+<tr><td>Shorts</td><td>10 million qualified Shorts views</td><td>Past 90 days</td></tr>
+</tbody>
+</table>
+<div class="callout"><p><strong>The common mistake:</strong> watch time earned in the Shorts feed does not count toward the 4,000 hours. If you are building through Shorts, the 10 million view route is the one that applies.</p></div>
+
+<h2 id="math">2. How many plays is 4,000 hours?</h2>
+<p>4,000 hours is 240,000 minutes. Divide by average view duration and you get the plays you need.</p>
+<table>
+<thead><tr><th>Average view duration</th><th>Plays needed</th><th>Per day over a year</th></tr></thead>
+<tbody>
+<tr><td>1 minute</td><td>240,000</td><td>about 660</td></tr>
+<tr><td>3 minutes</td><td>80,000</td><td>about 220</td></tr>
+<tr><td>5 minutes (half of a 10-minute video)</td><td>48,000</td><td>about 130</td></tr>
+</tbody>
+</table>
+<p>130 plays a day is reachable in a year for a channel that publishes steadily. At one minute of average view duration the same year needs 240,000 plays, which is why <a href="./retention-editing.html">retention</a> matters more than upload count. The Shorts route runs on 90 days: 10 million views is about 111,000 plays a day, and the earlier 3 million tier about 33,000.</p>
+
+<h2 id="early">3. The earlier door — 500 subscribers</h2>
+<p>Fan funding and shopping open at a lower bar: 500 subscribers, three public uploads in the past 90 days, and either 3,000 long-form watch hours in the past 365 days or 3 million Shorts views in the past 90 days. That tier covers memberships, Super Chat, Super Thanks and YouTube Shopping, but <strong>not watch-page or Shorts feed ads</strong>.</p>
+
+<h2 id="excluded">4. What does not count</h2>
+<ul>
+<li>Watch time and views from private, unlisted or deleted videos</li>
+<li>Views from ad campaigns</li>
+<li>Watch time from the Shorts feed (excluded from the 4,000-hour threshold)</li>
+<li>Unlisted, deleted or unconverted live streams</li>
+</ul>
+<p>Deleting a video removes its watch time for good. When tidying a channel before applying, set videos to private instead.</p>
+
+<h2 id="apply">5. Checklist before applying</h2>
+<ol>
+<li>You follow the channel monetisation policies and have no active Community Guidelines strike</li>
+<li>You live in a country where YPP runs (Korea included)</li>
+<li>Two-step verification is on for the Google account</li>
+<li>The channel has access to advanced features</li>
+<li>One AdSense for YouTube account is linked, or ready to be created in Studio</li>
+</ol>
+<p>Apply in the YouTube Studio app under <strong>Monetisation → Apply now</strong>. Meeting the numbers does not enrol you automatically: a reviewer checks policy compliance, which usually takes about a month. Dropping below the threshold while under review does not cancel the application.</p>
+<div class="callout"><p><strong>Change on 1 February 2027:</strong> the YPP terms are being updated. To keep earning, review and accept them in YouTube Studio by 31 January 2027.</p></div>
+<p>Six months without uploading or posting can also cost a channel its monetisation eligibility.</p>
+
+<h2 id="next">6. After you qualify</h2>
+<p>Once ads run, long-form and Shorts pay differently: Shorts spreads fast at a lower rate per view, long-form pays more but needs watch time. If you use both, fix the <a href="./video-formats-length.html">specs</a> and the <a href="./shorts-hook-first-3-seconds.html">first three seconds</a> together.</p>
+<p>Editing rhythm moves watch time more than anything else. <a href="https://link.coupang.com/a/jpYCCubk6u" rel="nofollow sponsored">See the beginner editing book on Coupang</a>.</p>
+<p class="small">Affiliate links (Coupang Partners). We may earn a small commission when you buy through them.</p>
+""",
+   "faq": [
+     ("Do I get ads at 1,000 subscribers?",
+      "Not by subscribers alone. You also need 4,000 watch hours in the past 365 days or 10 million Shorts views in the past 90 days, plus the entry requirements such as country, two-step verification and no active Community Guidelines strike."),
+     ("Can Shorts views fill the 4,000 hours?",
+      "No. Watch time from the Shorts feed is excluded from the 4,000-hour threshold; Shorts runs on the 10 million view route instead."),
+     ("I meet the numbers but my application is stuck.",
+      "Meeting the threshold is not automatic enrolment. Policy review usually takes about a month, and an active Community Guidelines strike blocks applying. Check the status in Studio under Monetisation."),
+     ("Does deleting a video delete its watch time?",
+      "Yes. Views and watch time from deleted videos drop out of the threshold. Set videos to private rather than deleting them."),
+   ],
+ },
+ "related": ["retention-editing", "shorts-hook-first-3-seconds", "video-formats-length"],
+},
+
 ]

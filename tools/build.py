@@ -221,7 +221,7 @@ def guide_page(g):
   <article class="prose">
     <p class="eyebrow">{g['tag']['ko']} · {g['tag']['en']}</p>
     <h1><span class="ko">{g['ko']['title']}</span><span class="en">{g['en']['title']}</span></h1>
-    <p class="meta">2026-12-12 · HookCraft</p>
+    <p class="meta">{g['date']} · HookCraft</p>
     <div class="ko">
       <p class="lead">{g['ko']['lead']}</p>
       {body_ko}
@@ -274,7 +274,7 @@ def guides_index():
     body = f"""<div class="wrap">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">HookCraft</a><span>/</span><span class="ko">가이드</span><span class="en">Guides</span></nav>
   <article class="prose">
-    <h1><span class="ko">크리에이터 가이드 10편</span><span class="en">Ten creator guides</span></h1>
+    <h1><span class="ko">크리에이터 가이드 11편</span><span class="en">Eleven creator guides</span></h1>
     <p class="lead"><span class="ko">썸네일 규격과 세이프존, 모바일에서 읽히는 글자, 제목 공식, 쇼츠 첫 3초, 자막 타이밍, 컷 리듬, SEO, A/B 테스트, 영상 규격, 장비까지. 숫자가 필요한 곳에는 유튜브 공식 기준을 적었습니다.</span>
     <span class="en">Thumbnail specs and safe zones, text that reads on a phone, the title formula, the first three seconds of a Short, caption timing, cutting rhythm, SEO, A/B testing, video specs and gear. Wherever a number matters, it comes from YouTube's own documentation.</span></p>
     <div class="guides-grid">{''.join(cards)}</div>
@@ -289,8 +289,8 @@ def guides_index():
         "hasPart": [{"@type": "Article", "name": strip_tags(g["en"]["title"]),
                      "url": "%s/guides/%s.html" % (SITE, g["slug"])} for g in GUIDES],
     }
-    return shell("../", "크리에이터 가이드 10편 — 썸네일·제목·쇼츠 규격 | HookCraft",
-                 "썸네일 세이프존 규격, 제목 CTR 공식, 쇼츠 첫 3초와 자막 타이밍, 영상 규격과 A/B 테스트까지 유튜브 공식 기준으로 정리한 가이드 10편.",
+    return shell("../", "크리에이터 가이드 11편 — 썸네일·제목·쇼츠 규격 | HookCraft",
+                 "썸네일 세이프존 규격, 제목 CTR 공식, 쇼츠 첫 3초와 자막 타이밍, 영상 규격과 A/B 테스트까지 유튜브 공식 기준으로 정리한 가이드 11편.",
                  body, "/guides/index.html", jsonld)
 
 
