@@ -41,7 +41,8 @@ window.HC_CONFIG = {
 
   /* ----- affiliate / gear banner ------------------------------------------ */
   /* Each url is a Coupang Partners tracked short link. If you swap a product,
-     replace its url with a new one generated in partners.coupang.com. */
+     replace its url with a new one generated in partners.coupang.com (채널 아이디 webapp01).
+     기존 링크는 뒤에 ?subId=webapp01 을 붙여 웹앱 유입을 구분합니다. */
   affiliates: {
     enabled: true,
     disclosure: {
@@ -55,7 +56,7 @@ window.HC_CONFIG = {
         desc:  { ko: '쇼츠 내레이션의 8할은 목소리. 노이즈 캔슬링이 있는 모델이 무난합니다.',
                  en: 'Most of a Short is the voice. Pick a model with decent noise rejection.' },
         cta:   { ko: '가격 보기', en: 'Check price' },
-        url: 'https://link.coupang.com/a/jpYwimHhWm'
+        url: 'https://link.coupang.com/a/jpYwimHhWm?subId=webapp01'
       },
       {
         id: 'light',
@@ -63,7 +64,7 @@ window.HC_CONFIG = {
         desc:  { ko: '얼굴이 어두우면 썸네일에서 눈이 사라집니다. 45cm 이상을 권합니다.',
                  en: 'A dark face loses its eyes in a thumbnail. 18-inch or larger.' },
         cta:   { ko: '가격 보기', en: 'Check price' },
-        url: 'https://link.coupang.com/a/jpYzs5ElzM'
+        url: 'https://link.coupang.com/a/jpYzs5ElzM?subId=webapp01'
       },
       {
         id: 'tripod',
@@ -71,7 +72,7 @@ window.HC_CONFIG = {
         desc:  { ko: '쇼츠는 흔들림만 잡아도 시청 지속이 달라집니다.',
                  en: 'Killing the shake alone changes how long people stay.' },
         cta:   { ko: '가격 보기', en: 'Check price' },
-        url: 'https://link.coupang.com/a/jpYA2CxQFo'
+        url: 'https://link.coupang.com/a/jpYA2CxQFo?subId=webapp01'
       },
       {
         id: 'edit',
@@ -79,7 +80,7 @@ window.HC_CONFIG = {
         desc:  { ko: '컷 리듬과 자막 타이밍을 한 번에 잡는 기본서.',
                  en: 'Cut rhythm and caption timing in one pass.' },
         cta:   { ko: '살펴보기', en: 'Browse' },
-        url: 'https://link.coupang.com/a/jpYCCubk6u'
+        url: 'https://link.coupang.com/a/jpYCCubk6u?subId=webapp01'
       }
     ]
   },
