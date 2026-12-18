@@ -15,7 +15,7 @@ window.HC_CONFIG = {
      public and needs no mailbox. Put an address in `email` only if you are happy
      to publish it: AdSense review looks for a reachable contact channel. */
   contact: {
-    email: 'skysong90@gmail.com',                    // e.g. 'hello@yourdomain.com'
+    email: 'skyapps.help@gmail.com',                    // e.g. 'hello@yourdomain.com'
     github: 'https://github.com/Hibil202/creator-toolkit/issues'
   },
 

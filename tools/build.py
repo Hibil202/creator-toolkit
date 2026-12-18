@@ -32,7 +32,7 @@ for i, a in enumerate(sys.argv):
         SITE = sys.argv[i + 1].rstrip("/")
 
 CONTACT = {"github": "https://github.com/Hibil202/creator-toolkit/issues",
-           "email": '<a href="mailto:skysong90@gmail.com">skysong90@gmail.com</a>'}
+           "email": '<a href="mailto:skyapps.help@gmail.com">skyapps.help@gmail.com</a>'}
 
 YEAR = "2026"
 ADSENSE_CLIENT = "ca-pub-6357760379773666"
