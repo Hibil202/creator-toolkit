@@ -190,3 +190,5 @@ links and the sitemap entry are all regenerated together. Language switching is 
   timings in the editor before publishing.
 
 - 다시 빌드한 뒤에는 `hibil202.github.io/tools/tidy_policy_pages.py <이 폴더>`를 실행한다(문의·약관·404의 광고 코드 제거와 noindex).
+
+- 다시 빌드한 뒤에는 `hibil202.github.io/tools/add_disclosure.py <이 폴더>`도 실행한다(쿠팡 문구를 페이지 맨 위에 넣음).
