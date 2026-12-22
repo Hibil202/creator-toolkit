@@ -188,3 +188,5 @@ links and the sitemap entry are all regenerated together. Language switching is 
   artwork upload.
 * SRT export uses proportional timing across caption chunks, not forced alignment. Check
   timings in the editor before publishing.
+
+- 다시 빌드한 뒤에는 `hibil202.github.io/tools/tidy_policy_pages.py <이 폴더>`를 실행한다(문의·약관·404의 광고 코드 제거와 noindex).
