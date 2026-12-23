@@ -214,7 +214,7 @@
       a.className = 'gear-item';
       a.href = it.url || '#';
       a.target = '_blank';
-      a.rel = 'sponsored noopener noreferrer';
+      a.rel = 'sponsored nofollow noopener';
       var tt = document.createElement('span');
       tt.className = 'gt';
       tt.textContent = (it.title || {})[L] || (it.title || {}).ko || '';

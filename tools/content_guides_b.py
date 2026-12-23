@@ -700,7 +700,7 @@ GUIDES_B = [
 <h2 id="next">6. After you qualify</h2>
 <p>Once ads run, long-form and Shorts pay differently: Shorts spreads fast at a lower rate per view, long-form pays more but needs watch time. If you use both, fix the <a href="./video-formats-length.html">specs</a> and the <a href="./shorts-hook-first-3-seconds.html">first three seconds</a> together.</p>
 <p>Editing rhythm moves watch time more than anything else. <a href="https://link.coupang.com/a/jpYCCubk6u?subId=webapp01" rel="nofollow sponsored">See the beginner editing book on Coupang</a>.</p>
-<p class="small">Affiliate links (Coupang Partners). We may earn a small commission when you buy through them.</p>
+<p class="small">Affiliate links (Coupang Partners). We earn a commission when you buy through them.</p>
 """,
    "faq": [
      ("Do I get ads at 1,000 subscribers?",
